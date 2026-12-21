@@ -1,0 +1,53 @@
+# ==========================================================================
+# LEOMOTORS - Configuracao Apache / KingHost / cPanel (Producao)
+# Ignorado automaticamente pelo GitHub Pages.
+# ==========================================================================
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Desabilita listagem de diretorios
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Forca HTTPS e dominio canonico sem www somente em producao (leomotors.com.br)
+  RewriteCond %{HTTP_HOST} ^(www\.)?leomotors\.com\.br$ [NC]
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\.leomotors\.com\.br$ [NC]
+  RewriteRule ^ https://leomotors.com.br%{REQUEST_URI} [L,R=301,NE]
+
+  # ------------------------------------------------------------------------
+  # Redirecionamentos 301 de URLs antigas do WordPress (ativar apos levantamento)
+  # Exemplos:
+  # Redirect 301 /a-empresa /historia/
+  # Redirect 301 /quem-somos /historia/
+  # Redirect 301 /localizacao /contato/
+  # ------------------------------------------------------------------------
+</IfModule>
+
+# Compressao Gzip para respostas mais rapidas
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Cache de navegador para assets estaticos
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/x-icon "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/html "access plus 10 minutes"
+</IfModule>
+
+# Cabecalhos basicos de seguranca
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

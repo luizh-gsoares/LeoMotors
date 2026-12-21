@@ -5,7 +5,9 @@
 (function () {
   'use strict';
 
-  const WHATSAPP_NUMBER = '5561984122993';
+  const CONFIG = window.LeoMotorsConfig || null;
+  const TRACKING = window.LeoMotorsTracking || null;
+  const WHATSAPP_NUMBER = CONFIG ? CONFIG.business.phoneWa : '5561984122993';
 
   // Atualização dinâmica de anos desde a fundação (1998) e ano do rodapé
   const currentYear = new Date().getFullYear();
@@ -31,6 +33,9 @@
   }
 
   function buildWhatsAppUrl(text) {
+    if (CONFIG && typeof CONFIG.buildWhatsAppUrl === 'function') {
+      return CONFIG.buildWhatsAppUrl(text);
+    }
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   }
 
@@ -138,136 +143,9 @@
   }
 
   // --------------------------------------------------------------------------
-  // 2. Modal Enxuto dos 6 Serviços
+  // 2. Modal Enxuto dos Servicos (fonte centralizada em js/config.js)
   // --------------------------------------------------------------------------
-  const SERVICE_MODAL_DATA = {
-    'oleo-cambio': {
-      img: 'assets/photos/services/01-oleo-cambio.jpg',
-      badge: 'Motor & Câmbio',
-      title: 'Óleo de Motor & Câmbio',
-      desc: 'Lubrificantes sintéticos e semissintéticos de ponta (Mobil, Shell, Repsol) para evitar borra e garantir trocas suaves.',
-      bullets: [
-        'Troca de óleo do motor na especificação da montadora',
-        'Troca de óleo de câmbio automático e manual',
-        'Filtros de óleo, ar, combustível e cabine',
-        'Revisão preventiva de fluidos e arrefecimento'
-      ],
-      ctaLabel: 'Orçar Troca de Óleo ou Câmbio',
-      waTopic: 'Óleo de Motor e Câmbio'
-    },
-    'mecanica-scanner': {
-      img: 'assets/photos/services/02-mecanica-scanner.jpg',
-      badge: 'Nacionais e Importados',
-      title: 'Mecânica Geral & Scanner',
-      desc: 'Manutenção preventiva e corretiva completa com diagnóstico computadorizado para todas as marcas.',
-      bullets: [
-        'Diagnóstico eletrônico por Scanner multimarcas',
-        'Regulagem de motores, injeção, velas e bicos',
-        'Correia dentada, embreagem e arrefecimento',
-        'Escapamento completo (catalisador, silencioso e ponteira)'
-      ],
-      ctaLabel: 'Orçar Mecânica ou Diagnóstico',
-      waTopic: 'Mecânica Geral e Scanner'
-    },
-    'alinhamento-balanceamento': {
-      img: 'assets/photos/services/03-alinhamento-balanceamento.jpg',
-      badge: 'A cada 10.000 km',
-      title: 'Alinhamento & Balanceamento',
-      desc: 'Geometria exata conforme especificação de fábrica para dirigir sem vibrações e evitar desgaste irregular dos pneus.',
-      bullets: [
-        'Recomendado a cada 10.000 km ou na troca de pneus',
-        'Ajuste de convergência, caster e camber',
-        'Balanceamento contra trepidação no volante',
-        'Mais estabilidade em curvas e economia de combustível'
-      ],
-      ctaLabel: 'Agendar Alinhamento e Balanceamento',
-      waTopic: 'Alinhamento e Balanceamento'
-    },
-    'freios-suspensao': {
-      img: 'assets/photos/services/04-freios-suspensao.jpg',
-      badge: 'Segurança',
-      title: 'Freios & Suspensão',
-      desc: 'Revisão rigorosa de todo o sistema de frenagem e suspensão com peças de primeira linha.',
-      bullets: [
-        'Discos, pastilhas, tambores, pinças e fluido de freio',
-        'Atenção a barulhos, pedal pulsando/cedendo ou luz no painel',
-        'Amortecedores, molas, buchas, batentes, pivôs e terminais',
-        'Marcas consagradas: Cofap, Monroe, TRW, Fremax e Fras-le'
-      ],
-      ctaLabel: 'Orçar Freios ou Suspensão',
-      waTopic: 'Freios e Suspensão'
-    },
-    'ar-condicionado': {
-      img: 'assets/photos/services/05-ar-eletrica-vidros.jpg',
-      badge: 'A cada 7.000 km',
-      title: 'Ar-Condicionado Automotivo',
-      desc: 'Climatização limpa, eficiente e saudável para toda a família, com higienização completa e revisão do sistema.',
-      bullets: [
-        'Troca de filtro de cabine e higienização a cada 7.000 km',
-        'Recarga de gás refrigerante e detecção de vazamentos',
-        'Manutenção de compressor, condensador e mangueiras',
-        'Eliminação de mau odor, fungos e bactérias do sistema'
-      ],
-      ctaLabel: 'Orçar Ar-Condicionado',
-      waTopic: 'Ar-Condicionado Automotivo'
-    },
-    'funilaria-pintura': {
-      img: 'assets/photos/services/06-funilaria-pintura.jpg',
-      badge: 'Acabamento & Vidros',
-      title: 'Funilaria, Pintura & Vidros',
-      desc: 'Recuperação de lataria, pintura com acerto de cor, polimento técnico 3M e recuperação de para-brisa sem trocar o vidro.',
-      bullets: [
-        'Funilaria, lanternagem, para-choques e pintura automotiva',
-        'Polimento técnico e revitalização de faróis (linha 3M)',
-        'Polimento de para-brisa: até 90% de melhora e 70% de economia',
-        'Sem remover o vidro nem perder o insulfilm (1h30 a 3h)'
-      ],
-      ctaLabel: 'Orçar Funilaria, Pintura ou Vidros',
-      waTopic: 'Funilaria, Pintura e Polimento de Vidros'
-    },
-    'eletrica-baterias': {
-      img: 'assets/photos/services/07-eletrica-baterias.jpg',
-      badge: 'Partida & Carga',
-      title: 'Elétrica & Baterias',
-      desc: 'Diagnóstico elétrico preciso e baterias das principais marcas para garantir partidas confiáveis todos os dias.',
-      bullets: [
-        'Baterias Heliar, Bosch, ACDelco e Prestolite com garantia',
-        'Teste completo de carga, alternador e motor de partida',
-        'Reparo de chicotes, fusíveis, vidros elétricos e travas',
-        'Revisão de faróis, lanternas e iluminação automotiva'
-      ],
-      ctaLabel: 'Orçar Elétrica ou Bateria',
-      waTopic: 'Elétrica e Baterias'
-    },
-    'injecao-escapamento': {
-      img: 'assets/photos/services/08-injecao-escapamento.jpg',
-      badge: 'Desempenho & Consumo',
-      title: 'Injeção & Escapamentos',
-      desc: 'Motor regulado, econômico e silencioso com peças de primeira linha para veículos nacionais e importados.',
-      bullets: [
-        'Limpeza de bicos injetores e corpo de borboleta (TBI)',
-        'Troca de velas NGK, cabos, bobinas e sensores (sonda lambda)',
-        'Escapamento completo Mastra, silencioso e ponteiras',
-        'Diagnóstico e substituição de catalisador e coletores'
-      ],
-      ctaLabel: 'Orçar Injeção ou Escapamento',
-      waTopic: 'Injeção Eletrônica e Escapamentos'
-    },
-    'revisao-preventiva': {
-      img: 'assets/photos/services/09-revisao-preventiva.jpg',
-      badge: 'Segurança & Viagem',
-      title: 'Revisão Preventiva',
-      desc: 'Check-up completo antes de viajar ou na quilometragem recomendada para evitar imprevistos e gastos maiores.',
-      bullets: [
-        'Inspeção completa de segurança pré-viagem',
-        'Correia dentada Dayco, correia de acessórios e tensores',
-        'Sistema de arrefecimento, radiador, aditivo e mangueiras',
-        'Filtros Fram, fluidos, iluminação e itens de desgaste'
-      ],
-      ctaLabel: 'Agendar Revisão Preventiva',
-      waTopic: 'Revisão Preventiva'
-    }
-  };
+  const SERVICE_MODAL_DATA = CONFIG && CONFIG.services ? CONFIG.services : {};
 
   const serviceModal = document.getElementById('serviceModal');
   const modalImg = document.getElementById('modalImg');
@@ -277,6 +155,7 @@
   const modalBullets = document.getElementById('modalBullets');
   const modalWaBtn = document.getElementById('modalWaBtn');
   const modalWaLabel = document.getElementById('modalWaLabel');
+  const modalPageLink = document.getElementById('modalPageLink');
   const modalClose = document.getElementById('modalClose');
   const modalCloseSecondary = document.getElementById('modalCloseSecondary');
 
@@ -293,8 +172,9 @@
       const data = SERVICE_MODAL_DATA[key];
       if (!data || !serviceModal) return;
 
+      const root = CONFIG && typeof CONFIG.getRootPrefix === 'function' ? CONFIG.getRootPrefix() : './';
       if (modalImg) {
-        modalImg.src = data.img;
+        modalImg.src = root + (data.webp || data.img);
         modalImg.alt = data.title;
       }
       if (modalBadge) modalBadge.textContent = data.badge;
@@ -305,9 +185,22 @@
       }
       if (modalWaLabel) modalWaLabel.textContent = data.ctaLabel;
       if (modalWaBtn) {
-        modalWaBtn.href = buildWhatsAppUrl(
-          `Olá LeoMotors! Vim pelo site e gostaria de solicitar um orçamento para: ${data.waTopic}.`
-        );
+        const waMsg =
+          data.waMessage ||
+          `Olá! Acessei o site da Leo Motors e gostaria de informações sobre ${data.title}.`;
+        modalWaBtn.href = buildWhatsAppUrl(waMsg);
+        modalWaBtn.setAttribute('data-service-name', data.slug || key);
+        modalWaBtn.setAttribute('data-wa-message', waMsg);
+      }
+      if (modalPageLink && data.pagePath) {
+        modalPageLink.href = root + data.pagePath;
+      }
+
+      if (TRACKING && typeof TRACKING.trackEvent === 'function') {
+        TRACKING.trackEvent('service_view', {
+          service_name: data.slug || key,
+          view_source: 'home_modal'
+        });
       }
 
       serviceModal.classList.add('open');
@@ -569,35 +462,57 @@
   });
 
   // --------------------------------------------------------------------------
-  // 6. Formulário de Pré-Agendamento / Orçamento Rápido
+  // 6. Formulário de Pré-Agendamento / Orçamento Rápido (via WhatsApp)
   // --------------------------------------------------------------------------
   const quoteForm = document.getElementById('quoteForm');
   const formFeedback = document.getElementById('formFeedback');
 
+  function cleanText(val, maxLen) {
+    return String(val || '')
+      .replace(/[<>]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, maxLen);
+  }
+
   function buildQuoteMessage() {
     if (!quoteForm) return { ok: false, error: 'Formulário indisponível.' };
-    const nome = quoteForm.nome.value.trim();
-    const telefone = quoteForm.telefone.value.trim();
-    const veiculo = quoteForm.veiculo.value.trim();
-    const servico = quoteForm.servico.value.trim();
-    const mensagem = quoteForm.mensagem.value.trim();
+    const nome = cleanText(quoteForm.nome ? quoteForm.nome.value : '', 80);
+    const telefone = cleanText(quoteForm.telefone ? quoteForm.telefone.value : '', 30);
+    const veiculo = cleanText(quoteForm.veiculo ? quoteForm.veiculo.value : '', 80);
+    const servico = cleanText(quoteForm.servico ? quoteForm.servico.value : '', 80);
+    const mensagem = cleanText(quoteForm.mensagem ? quoteForm.mensagem.value : '', 400);
 
-    if (!nome || !telefone || !veiculo || !servico) {
-      return {
-        ok: false,
-        error: 'Preencha nome, telefone, veículo/ano e serviço desejado.'
-      };
+    if (nome.length < 2) {
+      return { ok: false, error: 'Informe seu nome completo (mínimo de 2 caracteres).' };
+    }
+    const phoneDigits = telefone.replace(/\D/g, '');
+    if (phoneDigits.length < 10 || phoneDigits.length > 13) {
+      return { ok: false, error: 'Informe um telefone ou WhatsApp válido com DDD.' };
+    }
+    if (!servico) {
+      return { ok: false, error: 'Selecione o serviço desejado para continuar.' };
     }
 
     const lines = [
-      'Olá LeoMotors! Vim pelo site (Formulário de Pré-Agendamento):',
+      'Olá Leo Motors! Acessei o site e gostaria de solicitar um orçamento:',
       `• Nome: ${nome}`,
       `• Telefone: ${telefone}`,
-      `• Veículo: ${veiculo}`,
       `• Serviço: ${servico}`
     ];
+    if (veiculo) lines.push(`• Veículo: ${veiculo}`);
     if (mensagem) lines.push(`• Detalhes: ${mensagem}`);
-    return { ok: true, text: lines.join('\n') };
+    return {
+      ok: true,
+      text: lines.join('\n'),
+      meta: {
+        serviceName:
+          CONFIG && typeof CONFIG.normalizeServiceSlug === 'function'
+            ? CONFIG.normalizeServiceSlug(servico)
+            : servico,
+        hasVehicleInfo: Boolean(veiculo)
+      }
+    };
   }
 
   function setFeedback(type, text) {
@@ -607,6 +522,16 @@
   }
 
   if (quoteForm) {
+    quoteForm.addEventListener(
+      'focusin',
+      () => {
+        if (TRACKING && typeof TRACKING.trackFormStart === 'function') {
+          TRACKING.trackFormStart(quoteForm.id || 'quoteForm');
+        }
+      },
+      { once: true }
+    );
+
     quoteForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const res = buildQuoteMessage();
@@ -614,7 +539,20 @@
         setFeedback('error', res.error);
         return;
       }
-      setFeedback('success', 'Mensagem pronta! Abrindo o WhatsApp da LeoMotors...');
+
+      if (TRACKING && typeof TRACKING.trackFormSubmit === 'function') {
+        TRACKING.trackFormSubmit({
+          formId: quoteForm.id || 'quoteForm',
+          serviceName: res.meta.serviceName,
+          hasVehicleInfo: res.meta.hasVehicleInfo,
+          formLocation: quoteForm.getAttribute('data-form-location') || 'contact_form'
+        });
+      }
+
+      setFeedback(
+        'success',
+        'Mensagem preparada! O WhatsApp será aberto para você revisar e confirmar o envio.'
+      );
       window.open(buildWhatsAppUrl(res.text), '_blank', 'noopener,noreferrer');
     });
   }
