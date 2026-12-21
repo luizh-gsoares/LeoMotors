@@ -46,6 +46,74 @@
     onScrollHeader();
   }
 
+  // Scroll-spy e destaque ativo nos links da navbar
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const navTargets = navLinks
+    .map((link) => {
+      const href = link.getAttribute('href');
+      const el = href ? document.querySelector(href) : null;
+      return el ? { id: href, link, el } : null;
+    })
+    .filter(Boolean);
+
+  if (navTargets.length > 0) {
+    let manualLockUntil = 0;
+    let navRaf = null;
+
+    function setActiveNav(id) {
+      navTargets.forEach((item) => {
+        item.link.classList.toggle('active', item.id === id);
+      });
+    }
+
+    function updateNavOnScroll() {
+      if (Date.now() < manualLockUntil) return;
+      const headerHeight = siteHeader ? siteHeader.offsetHeight : 78;
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      if (nearBottom) {
+        setActiveNav(navTargets[navTargets.length - 1].id);
+        return;
+      }
+
+      const probe = window.scrollY + headerHeight + 120;
+      let currentId = navTargets[0].id;
+      for (let i = 0; i < navTargets.length; i++) {
+        if (navTargets[i].el.offsetTop <= probe) {
+          currentId = navTargets[i].id;
+        }
+      }
+      setActiveNav(currentId);
+    }
+
+    navTargets.forEach((item) => {
+      item.link.addEventListener('click', () => {
+        setActiveNav(item.id);
+        manualLockUntil = Date.now() + 700;
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash && navTargets.some((t) => t.id === window.location.hash)) {
+        setActiveNav(window.location.hash);
+      }
+    });
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (navRaf) cancelAnimationFrame(navRaf);
+        navRaf = requestAnimationFrame(updateNavOnScroll);
+      },
+      { passive: true }
+    );
+
+    if (window.location.hash && navTargets.some((t) => t.id === window.location.hash)) {
+      setActiveNav(window.location.hash);
+    } else {
+      updateNavOnScroll();
+    }
+  }
+
   const navToggle = document.getElementById('navToggle');
   const navClose = document.getElementById('navClose');
   const mobileDrawer = document.getElementById('mobileDrawer');
@@ -257,12 +325,39 @@
   }
 
   // --------------------------------------------------------------------------
-  // 3. Lightbox da Galeria
+  // 3. Lightbox Interativo da Galeria (Anterior / Próximo, Teclado & Swipe)
   // --------------------------------------------------------------------------
   const lightboxModal = document.getElementById('lightboxModal');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxCounter = document.getElementById('lightboxCounter');
   const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+
+  let lightboxItems = [];
+  let lightboxIndex = 0;
+
+  function renderLightboxItem() {
+    if (!lightboxImg || !lightboxItems.length) return;
+    const item = lightboxItems[lightboxIndex];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.caption || 'Foto LeoMotors';
+    if (lightboxCaption) lightboxCaption.textContent = item.caption || '';
+
+    const hasMultiple = lightboxItems.length > 1;
+    if (lightboxPrev) lightboxPrev.classList.toggle('hidden', !hasMultiple);
+    if (lightboxNext) lightboxNext.classList.toggle('hidden', !hasMultiple);
+    if (lightboxCounter) {
+      lightboxCounter.textContent = hasMultiple ? `${lightboxIndex + 1} / ${lightboxItems.length}` : '';
+    }
+  }
+
+  function stepLightbox(delta) {
+    if (lightboxItems.length <= 1) return;
+    lightboxIndex = (lightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
+    renderLightboxItem();
+  }
 
   function closeLightbox() {
     if (!lightboxModal) return;
@@ -274,22 +369,42 @@
   document.querySelectorAll('.gallery-card').forEach((card) => {
     card.addEventListener('click', () => {
       if (!lightboxModal || !lightboxImg) return;
-      lightboxImg.src = card.getAttribute('data-full') || '';
-      lightboxImg.alt = card.getAttribute('data-caption') || 'Foto LeoMotors';
-      if (lightboxCaption) {
-        lightboxCaption.textContent = card.getAttribute('data-caption') || '';
-      }
+      const scope = card.closest('section') || document;
+      const groupCards = Array.from(scope.querySelectorAll('.gallery-card[data-full]'));
+      lightboxItems = groupCards.map((c) => ({
+        src: c.getAttribute('data-full') || '',
+        caption: c.getAttribute('data-caption') || ''
+      }));
+      lightboxIndex = Math.max(0, groupCards.indexOf(card));
+      renderLightboxItem();
+
       lightboxModal.classList.add('open');
       lightboxModal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
     });
   });
 
+  if (lightboxPrev) lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
+  if (lightboxNext) lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
   if (lightboxModal) {
     lightboxModal.addEventListener('click', (e) => {
       if (e.target === lightboxModal) closeLightbox();
     });
+
+    let touchStartX = 0;
+    lightboxModal.addEventListener('touchstart', (e) => {
+      if (e.changedTouches && e.changedTouches.length) {
+        touchStartX = e.changedTouches[0].clientX;
+      }
+    }, { passive: true });
+    lightboxModal.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        stepLightbox(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
   }
 
   document.addEventListener('keydown', (e) => {
@@ -297,6 +412,9 @@
       closeServiceModal();
       closeLightbox();
       toggleDrawer(false);
+    } else if (lightboxModal && lightboxModal.classList.contains('open')) {
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
     }
   });
 
@@ -432,7 +550,6 @@
   // 6. Formulário de Pré-Agendamento / Orçamento Rápido
   // --------------------------------------------------------------------------
   const quoteForm = document.getElementById('quoteForm');
-  const copyQuoteBtn = document.getElementById('copyQuoteBtn');
   const formFeedback = document.getElementById('formFeedback');
 
   function buildQuoteMessage() {
@@ -478,24 +595,6 @@
       setFeedback('success', 'Mensagem pronta! Abrindo o WhatsApp da LeoMotors...');
       window.open(buildWhatsAppUrl(res.text), '_blank', 'noopener,noreferrer');
     });
-
-    if (copyQuoteBtn) {
-      copyQuoteBtn.addEventListener('click', () => {
-        const res = buildQuoteMessage();
-        if (!res.ok) {
-          setFeedback('error', res.error);
-          return;
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(res.text).then(() => {
-            setFeedback('success', 'Mensagem copiada para a área de transferência!');
-            showToast('Mensagem de orçamento copiada!');
-          });
-        } else {
-          setFeedback('success', res.text);
-        }
-      });
-    }
   }
 
   // --------------------------------------------------------------------------
