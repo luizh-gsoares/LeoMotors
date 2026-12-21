@@ -23,12 +23,12 @@
   }
 
   // --------------------------------------------------------------------------
-  // 1. Header Transparente -> Sólido no Scroll & Mobile Drawer
+  // 1. Header Fixo com Sombra no Scroll & Mobile Drawer
   // --------------------------------------------------------------------------
   const siteHeader = document.getElementById('siteHeader');
   if (siteHeader) {
     const onScrollHeader = () => {
-      siteHeader.classList.toggle('scrolled', window.scrollY > 40);
+      siteHeader.classList.toggle('scrolled', window.scrollY > 20);
     };
     window.addEventListener('scroll', onScrollHeader, { passive: true });
     onScrollHeader();
@@ -245,6 +245,134 @@
       toggleDrawer(false);
     }
   });
+
+  // --------------------------------------------------------------------------
+  // 4. Carrossel de Relatos e Avaliações (#proofTrack)
+  // --------------------------------------------------------------------------
+  const proofTrack = document.getElementById('proofTrack');
+  const proofPrev = document.getElementById('proofPrev');
+  const proofNext = document.getElementById('proofNext');
+  const proofDots = document.getElementById('proofDots');
+
+  if (proofTrack) {
+    const cards = Array.from(proofTrack.querySelectorAll('.proof-card'));
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeIndex = 0;
+    let autoTimer = null;
+    let scrollRaf = null;
+
+    function getStepWidth() {
+      if (!cards.length) return 320;
+      const styles = window.getComputedStyle(proofTrack);
+      const gap = parseFloat(styles.columnGap || styles.gap || '22') || 22;
+      return cards[0].getBoundingClientRect().width + gap;
+    }
+
+    function getMaxIndex() {
+      const step = getStepWidth();
+      if (step <= 0) return Math.max(0, cards.length - 1);
+      const maxScroll = Math.max(0, proofTrack.scrollWidth - proofTrack.clientWidth);
+      return Math.max(0, Math.round(maxScroll / step));
+    }
+
+    function updateDots(idx) {
+      if (!proofDots) return;
+      const dots = proofDots.querySelectorAll('.proof-dot');
+      dots.forEach((dot, i) => {
+        const isCurrent = i === idx;
+        dot.classList.toggle('active', isCurrent);
+        dot.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+      });
+    }
+
+    function scrollToIndex(idx) {
+      const maxIdx = getMaxIndex();
+      let target = idx;
+      if (target > maxIdx) target = 0;
+      if (target < 0) target = maxIdx;
+      activeIndex = target;
+      proofTrack.scrollTo({ left: target * getStepWidth(), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      updateDots(activeIndex);
+    }
+
+    function buildDots() {
+      if (!proofDots) return;
+      const count = getMaxIndex() + 1;
+      proofDots.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'proof-dot' + (i === activeIndex ? ' active' : '');
+        dot.setAttribute('aria-label', `Ir para slide ${i + 1}`);
+        dot.addEventListener('click', () => {
+          scrollToIndex(i);
+          restartAuto();
+        });
+        proofDots.appendChild(dot);
+      }
+      if (activeIndex >= count) activeIndex = count - 1;
+      updateDots(activeIndex);
+    }
+
+    function syncActiveFromScroll() {
+      const step = getStepWidth();
+      if (step <= 0) return;
+      const idx = Math.min(getMaxIndex(), Math.max(0, Math.round(proofTrack.scrollLeft / step)));
+      if (idx !== activeIndex) {
+        activeIndex = idx;
+        updateDots(activeIndex);
+      }
+    }
+
+    proofTrack.addEventListener('scroll', () => {
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = requestAnimationFrame(syncActiveFromScroll);
+    }, { passive: true });
+
+    if (proofPrev) {
+      proofPrev.addEventListener('click', () => {
+        scrollToIndex(activeIndex - 1);
+        restartAuto();
+      });
+    }
+
+    if (proofNext) {
+      proofNext.addEventListener('click', () => {
+        scrollToIndex(activeIndex + 1);
+        restartAuto();
+      });
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function startAuto() {
+      if (prefersReducedMotion || autoTimer) return;
+      autoTimer = setInterval(() => {
+        scrollToIndex(activeIndex + 1);
+      }, 6000);
+    }
+
+    function restartAuto() {
+      stopAuto();
+      startAuto();
+    }
+
+    const carouselSection = proofTrack.closest('.proof-carousel-wrap') || proofTrack;
+    carouselSection.addEventListener('mouseenter', stopAuto);
+    carouselSection.addEventListener('mouseleave', startAuto);
+    carouselSection.addEventListener('focusin', stopAuto);
+    carouselSection.addEventListener('focusout', startAuto);
+    proofTrack.addEventListener('touchstart', stopAuto, { passive: true });
+
+    window.addEventListener('resize', buildDots);
+    buildDots();
+    startAuto();
+  }
 
   // --------------------------------------------------------------------------
   // 6. Formulário de Pré-Agendamento / Orçamento Rápido
