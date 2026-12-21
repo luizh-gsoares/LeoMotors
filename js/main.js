@@ -419,37 +419,36 @@
   });
 
   // --------------------------------------------------------------------------
-  // 4. Carrossel de Relatos e Avaliações (#proofTrack)
+  // 4. Carrosséis Horizontais (Avaliações #proofTrack e Estrutura #structureTrack)
   // --------------------------------------------------------------------------
-  const proofTrack = document.getElementById('proofTrack');
-  const proofPrev = document.getElementById('proofPrev');
-  const proofNext = document.getElementById('proofNext');
-  const proofDots = document.getElementById('proofDots');
-
-  if (proofTrack) {
-    const cards = Array.from(proofTrack.querySelectorAll('.proof-card'));
+  function initHorizontalCarousel({ track, prevBtn, nextBtn, dotsEl, itemSelector, intervalMs }) {
+    if (!track) return;
+    const cards = Array.from(track.querySelectorAll(itemSelector));
+    if (!cards.length) return;
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let activeIndex = 0;
     let autoTimer = null;
     let scrollRaf = null;
 
     function getStepWidth() {
-      if (!cards.length) return 320;
-      const styles = window.getComputedStyle(proofTrack);
-      const gap = parseFloat(styles.columnGap || styles.gap || '22') || 22;
+      const styles = window.getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap || '18') || 18;
       return cards[0].getBoundingClientRect().width + gap;
+    }
+
+    function getMaxScroll() {
+      return Math.max(0, track.scrollWidth - track.clientWidth);
     }
 
     function getMaxIndex() {
       const step = getStepWidth();
       if (step <= 0) return Math.max(0, cards.length - 1);
-      const maxScroll = Math.max(0, proofTrack.scrollWidth - proofTrack.clientWidth);
-      return Math.max(0, Math.round(maxScroll / step));
+      return Math.max(0, Math.ceil(getMaxScroll() / step - 0.15));
     }
 
     function updateDots(idx) {
-      if (!proofDots) return;
-      const dots = proofDots.querySelectorAll('.proof-dot');
+      if (!dotsEl) return;
+      const dots = dotsEl.querySelectorAll('.proof-dot');
       dots.forEach((dot, i) => {
         const isCurrent = i === idx;
         dot.classList.toggle('active', isCurrent);
@@ -463,14 +462,15 @@
       if (target > maxIdx) target = 0;
       if (target < 0) target = maxIdx;
       activeIndex = target;
-      proofTrack.scrollTo({ left: target * getStepWidth(), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      const targetLeft = Math.min(target * getStepWidth(), getMaxScroll());
+      track.scrollTo({ left: targetLeft, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       updateDots(activeIndex);
     }
 
     function buildDots() {
-      if (!proofDots) return;
+      if (!dotsEl) return;
       const count = getMaxIndex() + 1;
-      proofDots.innerHTML = '';
+      dotsEl.innerHTML = '';
       for (let i = 0; i < count; i++) {
         const dot = document.createElement('button');
         dot.type = 'button';
@@ -480,7 +480,7 @@
           scrollToIndex(i);
           restartAuto();
         });
-        proofDots.appendChild(dot);
+        dotsEl.appendChild(dot);
       }
       if (activeIndex >= count) activeIndex = count - 1;
       updateDots(activeIndex);
@@ -489,27 +489,31 @@
     function syncActiveFromScroll() {
       const step = getStepWidth();
       if (step <= 0) return;
-      const idx = Math.min(getMaxIndex(), Math.max(0, Math.round(proofTrack.scrollLeft / step)));
+      const maxIdx = getMaxIndex();
+      const maxScroll = getMaxScroll();
+      const idx = maxScroll > 0 && track.scrollLeft >= maxScroll - 8
+        ? maxIdx
+        : Math.min(maxIdx, Math.max(0, Math.round(track.scrollLeft / step)));
       if (idx !== activeIndex) {
         activeIndex = idx;
         updateDots(activeIndex);
       }
     }
 
-    proofTrack.addEventListener('scroll', () => {
+    track.addEventListener('scroll', () => {
       if (scrollRaf) cancelAnimationFrame(scrollRaf);
       scrollRaf = requestAnimationFrame(syncActiveFromScroll);
     }, { passive: true });
 
-    if (proofPrev) {
-      proofPrev.addEventListener('click', () => {
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
         scrollToIndex(activeIndex - 1);
         restartAuto();
       });
     }
 
-    if (proofNext) {
-      proofNext.addEventListener('click', () => {
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
         scrollToIndex(activeIndex + 1);
         restartAuto();
       });
@@ -526,7 +530,7 @@
       if (prefersReducedMotion || autoTimer) return;
       autoTimer = setInterval(() => {
         scrollToIndex(activeIndex + 1);
-      }, 6000);
+      }, intervalMs);
     }
 
     function restartAuto() {
@@ -534,17 +538,35 @@
       startAuto();
     }
 
-    const carouselSection = proofTrack.closest('.proof-carousel-wrap') || proofTrack;
-    carouselSection.addEventListener('mouseenter', stopAuto);
-    carouselSection.addEventListener('mouseleave', startAuto);
-    carouselSection.addEventListener('focusin', stopAuto);
-    carouselSection.addEventListener('focusout', startAuto);
-    proofTrack.addEventListener('touchstart', stopAuto, { passive: true });
+    const wrap = track.closest('.proof-carousel-wrap, .structure-carousel-wrap') || track;
+    wrap.addEventListener('mouseenter', stopAuto);
+    wrap.addEventListener('mouseleave', startAuto);
+    wrap.addEventListener('focusin', stopAuto);
+    wrap.addEventListener('focusout', startAuto);
+    track.addEventListener('touchstart', stopAuto, { passive: true });
 
     window.addEventListener('resize', buildDots);
     buildDots();
     startAuto();
   }
+
+  initHorizontalCarousel({
+    track: document.getElementById('proofTrack'),
+    prevBtn: document.getElementById('proofPrev'),
+    nextBtn: document.getElementById('proofNext'),
+    dotsEl: document.getElementById('proofDots'),
+    itemSelector: '.proof-card',
+    intervalMs: 6000
+  });
+
+  initHorizontalCarousel({
+    track: document.getElementById('structureTrack'),
+    prevBtn: document.getElementById('structurePrev'),
+    nextBtn: document.getElementById('structureNext'),
+    dotsEl: document.getElementById('structureDots'),
+    itemSelector: '.gallery-card',
+    intervalMs: 4200
+  });
 
   // --------------------------------------------------------------------------
   // 6. Formulário de Pré-Agendamento / Orçamento Rápido

@@ -19,7 +19,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261221c" />
 </head>
 
 <body class="theme-dark">
@@ -490,43 +490,61 @@
         </div>
       </div>
 
-      <div class="structure-gallery">
-        <figure class="gallery-card" data-full="assets/photos/site/fachada-leomotors-hd.jpg"
-          data-caption="Visão geral da oficina LeoMotors no SIA, Brasília-DF">
-          <img src="assets/photos/site/fachada-leomotors-hd.jpg" alt="Visão geral da oficina LeoMotors no SIA"
-            loading="lazy" />
-          <figcaption class="gallery-card-caption">
-            <span>Visão geral da oficina</span>
-          </figcaption>
-        </figure>
+      <div class="structure-carousel-wrap">
+        <button type="button" class="proof-nav-btn structure-prev" id="structurePrev" aria-label="Foto anterior">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
 
-        <figure class="gallery-card" data-full="assets/photos/site/alinhamento-01.jpg"
-          data-caption="Equipamentos de alinhamento e balanceamento da LeoMotors no SIA">
-          <img src="assets/photos/site/alinhamento-01.jpg" alt="Equipamentos de alinhamento e balanceamento LeoMotors"
-            loading="lazy" />
-          <figcaption class="gallery-card-caption">
-            <span>Alinhamento e balanceamento</span>
-          </figcaption>
-        </figure>
+        <div class="structure-gallery" id="structureTrack" role="region" aria-label="Carrossel de fotos da estrutura">
+          <figure class="gallery-card" data-full="assets/photos/site/fachada-leomotors-hd.jpg"
+            data-caption="Visão geral da oficina LeoMotors no SIA, Brasília-DF">
+            <img src="assets/photos/site/fachada-leomotors-hd.jpg" alt="Visão geral da oficina LeoMotors no SIA"
+              loading="lazy" />
+            <figcaption class="gallery-card-caption">
+              <span>Visão geral da oficina</span>
+            </figcaption>
+          </figure>
 
-        <figure class="gallery-card" data-full="assets/photos/services/06-funilaria-pintura.jpg"
-          data-caption="Área de manutenção, acabamento e polimento técnico na LeoMotors">
-          <img src="assets/photos/services/06-funilaria-pintura.jpg"
-            alt="Área de manutenção e acabamento automotivo LeoMotors" loading="lazy" />
-          <figcaption class="gallery-card-caption">
-            <span>Área de manutenção e acabamento</span>
-          </figcaption>
-        </figure>
+          <figure class="gallery-card" data-full="assets/photos/site/alinhamento-01.jpg"
+            data-caption="Equipamentos de alinhamento e balanceamento da LeoMotors no SIA">
+            <img src="assets/photos/site/alinhamento-01.jpg" alt="Equipamentos de alinhamento e balanceamento LeoMotors"
+              loading="lazy" />
+            <figcaption class="gallery-card-caption">
+              <span>Alinhamento e balanceamento</span>
+            </figcaption>
+          </figure>
 
-        <figure class="gallery-card" data-full="assets/photos/site/fachada-leomotors-noite-hd.jpg"
-          data-caption="Fachada iluminada do Centro Automotivo LeoMotors no SIA, Brasília-DF">
-          <img src="assets/photos/site/fachada-leomotors-noite-hd.jpg"
-            alt="Fachada iluminada da LeoMotors no SIA em Brasília-DF" loading="lazy" />
-          <figcaption class="gallery-card-caption">
-            <span>Fachada no SIA</span>
-          </figcaption>
-        </figure>
+          <figure class="gallery-card" data-full="assets/photos/services/06-funilaria-pintura.jpg"
+            data-caption="Área de manutenção, acabamento e polimento técnico na LeoMotors">
+            <img src="assets/photos/services/06-funilaria-pintura.jpg"
+              alt="Área de manutenção e acabamento automotivo LeoMotors" loading="lazy" />
+            <figcaption class="gallery-card-caption">
+              <span>Área de manutenção e acabamento</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-full="assets/photos/site/fachada-leomotors-noite-hd.jpg"
+            data-caption="Fachada iluminada do Centro Automotivo LeoMotors no SIA, Brasília-DF">
+            <img src="assets/photos/site/fachada-leomotors-noite-hd.jpg"
+              alt="Fachada iluminada da LeoMotors no SIA em Brasília-DF" loading="lazy" />
+            <figcaption class="gallery-card-caption">
+              <span>Fachada no SIA</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <button type="button" class="proof-nav-btn structure-next" id="structureNext" aria-label="Próxima foto">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
       </div>
+
+      <div class="proof-dots structure-dots" id="structureDots" aria-label="Navegação da galeria"></div>
     </div>
   </section>
 
@@ -1417,7 +1435,7 @@
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261221c"></script>
 </body>
 
 </html>
