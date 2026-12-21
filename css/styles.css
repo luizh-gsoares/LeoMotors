@@ -647,7 +647,7 @@ button {
    ========================================================================== */
 .hero {
   position: relative;
-  background: #101114;
+  background: #0C0D10;
   color: #FFFFFF;
   min-height: 600px;
   display: flex;
@@ -689,9 +689,9 @@ button {
   background:
     linear-gradient(
       90deg,
-      #101114 0%,
-      rgba(16, 17, 20, 0.92) 28%,
-      rgba(16, 17, 20, 0.42) 48%,
+      #0C0D10 0%,
+      rgba(12, 13, 16, 0.92) 28%,
+      rgba(12, 13, 16, 0.42) 48%,
       transparent 66%
     ),
     linear-gradient(
@@ -813,7 +813,7 @@ button {
    Serviços (Transição Escura + Cards Compactos + Modal Enxuto)
    ========================================================================== */
 .section-services-dark {
-  background: linear-gradient(180deg, #0C0D10 0%, #111318 100%);
+  background: #0C0D10;
   color: var(--text-on-dark);
   padding: 48px 0 88px;
 }
@@ -849,132 +849,138 @@ button {
   letter-spacing: 0.04em;
 }
 
-.section-services-dark .svc-card {
-  background: #161922;
-  border-color: rgba(255, 255, 255, 0.09);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-}
-
-.section-services-dark .svc-card:hover {
-  border-color: rgba(220, 38, 38, 0.55);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
-}
-
-.section-services-dark .svc-card-body h3 {
-  color: #F8FAFC;
-}
-
-.section-services-dark .svc-card-link {
-  color: #F87171;
-}
-
-.section-services-dark .svc-card:hover .svc-card-link {
-  color: #FFFFFF;
-}
 .svc-cards-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 20px;
 }
 
 .svc-card {
+  position: relative;
   width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 235px;
   text-align: left;
-  background: var(--surface-white);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-md);
+  background: #12141A;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 16px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
 }
 
 .svc-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: rgba(184, 14, 14, 0.35);
+  border-color: rgba(220, 38, 38, 0.65);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(220, 38, 38, 0.25);
 }
 
-.svc-card-media {
-  position: relative;
-  height: 175px;
-  overflow: hidden;
-  background: var(--carbon-900);
-}
-
-.svc-card-media::after {
-  content: '';
+.svc-card-bg {
   position: absolute;
-  inset: auto 0 0 0;
-  height: 55%;
-  background: linear-gradient(to top, rgba(11, 13, 17, 0.45), transparent);
-  pointer-events: none;
-}
-
-.svc-card-media img {
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s ease;
+  z-index: 0;
+  filter: brightness(0.84) contrast(1.06) saturate(0.96);
+  transition: transform 0.5s ease, filter 0.35s ease;
 }
 
-.svc-card:hover .svc-card-media img {
-  transform: scale(1.05);
+.svc-card:hover .svc-card-bg {
+  transform: scale(1.07);
+  filter: brightness(0.95) contrast(1.08) saturate(1.02);
+}
+
+.svc-card-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(12, 13, 16, 0.1) 0%,
+      rgba(12, 13, 16, 0.38) 46%,
+      rgba(12, 13, 16, 0.9) 80%,
+      #0E1016 100%
+    ),
+    linear-gradient(
+      110deg,
+      rgba(12, 13, 16, 0.68) 0%,
+      rgba(12, 13, 16, 0.22) 48%,
+      transparent 78%
+    );
 }
 
 .svc-card-icon {
   position: absolute;
-  bottom: 12px;
-  left: 12px;
+  top: 16px;
+  left: 16px;
   z-index: 2;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.95);
-  color: var(--brand-red);
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: rgba(12, 13, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  color: #F87171;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 16px rgba(11, 13, 17, 0.22);
-  transition: transform var(--transition), background-color var(--transition), color var(--transition);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+  transition: transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
 .svc-card:hover .svc-card-icon {
   background: var(--brand-red);
+  border-color: var(--brand-red-bright);
   color: #FFFFFF;
   transform: translateY(-2px);
 }
 
-.svc-card-body {
-  padding: 18px 16px 20px;
+.svc-card-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 20px 20px 22px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 6px;
-  flex-grow: 1;
+  align-items: flex-start;
+  gap: 11px;
 }
 
-.svc-card-body h3 {
+.svc-card-content h3 {
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.3rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  color: var(--text-primary);
-  line-height: 1.2;
+  color: #FFFFFF;
+  line-height: 1.15;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
 }
 
-.svc-card-link {
-  font-size: 0.83rem;
+.svc-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-size: 0.8rem;
   font-weight: 700;
-  color: var(--brand-red);
-  transition: letter-spacing var(--transition);
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(6px);
+  transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
 }
 
-.svc-card:hover .svc-card-link {
-  letter-spacing: 0.02em;
+.svc-card:hover .svc-card-btn {
+  background: var(--brand-red);
+  border-color: var(--brand-red-bright);
 }
 
 /* ==========================================================================
@@ -2304,6 +2310,259 @@ textarea.form-control {
 }
 
 /* ==========================================================================
+   Tema Escuro Unificado (Home - body.theme-dark)
+   ========================================================================== */
+.contact-form-lead {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 22px;
+}
+
+.modal-service-desc {
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+
+.footer-logo-dark {
+  display: inline-flex;
+  margin-bottom: 16px;
+}
+
+.footer-logo-dark img {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+body.theme-dark {
+  background-color: #0C0D10;
+  color: #F1F5F9;
+  color-scheme: dark;
+}
+
+.theme-dark .section,
+.theme-dark .section-light,
+.theme-dark .section-dark,
+.theme-dark .section-services-dark {
+  background: #0C0D10;
+  color: #F1F5F9;
+  border-top: none;
+  border-bottom: none;
+}
+
+.theme-dark .eyebrow {
+  color: #F87171;
+}
+
+.theme-dark .eyebrow::before {
+  background: var(--brand-red-bright);
+}
+
+.theme-dark .section-title {
+  color: #FFFFFF;
+}
+
+.theme-dark .section-lead,
+.theme-dark .about-copy,
+.theme-dark .contact-form-lead {
+  color: #94A3B8;
+}
+
+.theme-dark .about-copy strong {
+  color: #FFFFFF;
+}
+
+/* Mobile Drawer Escuro */
+.theme-dark .mobile-drawer-panel {
+  background: #111319;
+  border-left: 1px solid rgba(255, 255, 255, 0.09);
+  color: #F1F5F9;
+}
+
+.theme-dark .mobile-drawer-head {
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+
+.theme-dark .drawer-close-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.theme-dark .drawer-close-btn:hover {
+  background: var(--brand-red);
+}
+
+.theme-dark .mobile-nav-list a {
+  color: #E2E8F0;
+}
+
+.theme-dark .mobile-nav-list a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+}
+
+/* Carrossel de Marcas Escuro */
+.theme-dark .brands-strip {
+  background: #0C0D10;
+  border-top: none;
+  border-bottom: none;
+}
+
+.theme-dark .brands-strip-title {
+  color: #CBD5E1;
+}
+
+.theme-dark .brands-marquee::before {
+  background: linear-gradient(to right, #0C0D10, transparent);
+}
+
+.theme-dark .brands-marquee::after {
+  background: linear-gradient(to left, #0C0D10, transparent);
+}
+
+.theme-dark .brand-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.theme-dark .brand-card:hover {
+  background: #FFFFFF;
+  border-color: rgba(220, 38, 38, 0.55);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+}
+
+/* Sobre & Estrutura Escuro */
+.theme-dark .pillar-box {
+  background: #161922;
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.theme-dark .pillar-box strong {
+  color: #FFFFFF;
+}
+
+.theme-dark .pillar-box span {
+  color: #94A3B8;
+}
+
+.theme-dark .about-feature-media {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+}
+
+.theme-dark .gallery-card {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+}
+
+/* Contato & Formulário Escuro */
+.theme-dark .contact-card {
+  background: #151821;
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+.theme-dark .contact-card h3 {
+  color: #FFFFFF;
+}
+
+.theme-dark .contact-icon-box {
+  background: rgba(220, 38, 38, 0.14);
+  color: #F87171;
+  border: 1px solid rgba(220, 38, 38, 0.24);
+}
+
+.theme-dark .contact-info-item strong {
+  color: #FFFFFF;
+}
+
+.theme-dark .contact-info-item p,
+.theme-dark .contact-info-item a {
+  color: #CBD5E1;
+}
+
+.theme-dark .contact-info-item a:hover {
+  color: #FFFFFF;
+}
+
+.theme-dark .map-embed-wrap {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.theme-dark .form-group label {
+  color: #E2E8F0;
+}
+
+.theme-dark .form-control {
+  background: #0E1017;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #F8FAFC;
+}
+
+.theme-dark .form-control::placeholder {
+  color: #64748B;
+}
+
+.theme-dark .form-control:focus {
+  background: #12151E;
+  border-color: var(--brand-red-bright);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
+}
+
+.theme-dark .btn-outline-dark {
+  background: rgba(255, 255, 255, 0.04);
+  color: #F1F5F9;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.theme-dark .btn-outline-dark:hover {
+  border-color: var(--brand-red-bright);
+  color: #FFFFFF;
+  background: rgba(220, 38, 38, 0.14);
+}
+
+.theme-dark .form-feedback.success {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6EE7B7;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.theme-dark .form-feedback.error {
+  background: rgba(239, 68, 68, 0.14);
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* Modal de Serviço Escuro */
+.theme-dark .modal-dialog.modal-service {
+  background: #151821;
+  color: #F1F5F9;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.theme-dark .modal-service-desc {
+  color: #CBD5E1;
+}
+
+.theme-dark .modal-service-list li {
+  color: #E2E8F0;
+}
+
+.theme-dark .modal-service-list li::before {
+  color: #F87171;
+}
+
+.theme-dark .modal-service-actions {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.theme-dark .site-footer {
+  background: #0C0D10;
+  border-top: 1px solid rgba(184, 14, 14, 0.45);
+}
+
+/* ==========================================================================
    Responsividade
    ========================================================================== */
 @media (max-width: 1080px) {
@@ -2355,6 +2614,9 @@ textarea.form-control {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
+  .svc-card {
+    min-height: 210px;
+  }
 
   .hero-image {
     width: 100%;
@@ -2390,12 +2652,12 @@ textarea.form-control {
   .section-header-lined::before,
   .section-header-lined::after { flex: 0 1 60px; }
   .svc-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .svc-card-media { height: 120px; }
-  .svc-card-icon { width: 32px; height: 32px; bottom: 8px; left: 8px; border-radius: 8px; }
+  .svc-card { aspect-ratio: 1 / 1; min-height: 175px; border-radius: 14px; }
+  .svc-card-icon { width: 32px; height: 32px; top: 10px; left: 10px; border-radius: 8px; }
   .svc-card-icon svg { width: 15px; height: 15px; }
-  .svc-card-body { padding: 13px 10px 15px; }
-  .svc-card-body h3 { font-size: 0.98rem; }
-  .svc-card-link { font-size: 0.78rem; }
+  .svc-card-content { padding: 14px 12px 14px; gap: 8px; }
+  .svc-card-content h3 { font-size: 1rem; }
+  .svc-card-btn { font-size: 0.72rem; padding: 5px 11px; }
   .modal-service-media { height: 165px; }
   .modal-service-body { padding: 20px 18px; }
   .modal-service-actions { flex-direction: column; }

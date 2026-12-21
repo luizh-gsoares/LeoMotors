@@ -7,6 +7,18 @@
 
   const WHATSAPP_NUMBER = '5561984122993';
 
+  // Atualização dinâmica de anos desde a fundação (1998) e ano do rodapé
+  const currentYear = new Date().getFullYear();
+  document.querySelectorAll('[data-years-since]').forEach((el) => {
+    const startYear = parseInt(el.getAttribute('data-years-since'), 10);
+    if (!Number.isNaN(startYear) && currentYear >= startYear) {
+      el.textContent = String(currentYear - startYear);
+    }
+  });
+  document.querySelectorAll('[data-current-year]').forEach((el) => {
+    el.textContent = String(currentYear);
+  });
+
   // Toast helper
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
@@ -117,33 +129,75 @@
       ctaLabel: 'Orçar Freios ou Suspensão',
       waTopic: 'Freios e Suspensão'
     },
-    'ar-eletrica-vidros': {
+    'ar-condicionado': {
       img: 'assets/photos/services/05-ar-eletrica-vidros.jpg',
-      badge: 'Conforto & Visibilidade',
-      title: 'Ar-Condicionado, Elétrica & Vidros',
-      desc: 'Climatização limpa para sua saúde, elétrica confiável e recuperação de vidros mantendo a peça original.',
+      badge: 'A cada 7.000 km',
+      title: 'Ar-Condicionado Automotivo',
+      desc: 'Climatização limpa, eficiente e saudável para toda a família, com higienização completa e revisão do sistema.',
       bullets: [
-        'Troca de filtro e higienização do ar a cada 7.000 km',
-        'Polimento de para-brisa: até 90% de melhora e 70% de economia',
-        'Sem remover o vidro nem perder o insulfilm (1h30 a 3h)',
-        'Baterias (Heliar, Bosch, ACDelco), alternador e partida'
+        'Troca de filtro de cabine e higienização a cada 7.000 km',
+        'Recarga de gás refrigerante e detecção de vazamentos',
+        'Manutenção de compressor, condensador e mangueiras',
+        'Eliminação de mau odor, fungos e bactérias do sistema'
       ],
-      ctaLabel: 'Orçar Ar-Condicionado, Elétrica ou Vidros',
-      waTopic: 'Ar-Condicionado, Elétrica e Vidros'
+      ctaLabel: 'Orçar Ar-Condicionado',
+      waTopic: 'Ar-Condicionado Automotivo'
     },
     'funilaria-pintura': {
       img: 'assets/photos/services/06-funilaria-pintura.jpg',
-      badge: 'Acabamento & Estética',
-      title: 'Funilaria, Pintura & Estética',
-      desc: 'Recuperação de lataria, pintura com acerto de cor e polimento técnico para valorizar o seu carro.',
+      badge: 'Acabamento & Vidros',
+      title: 'Funilaria, Pintura & Vidros',
+      desc: 'Recuperação de lataria, pintura com acerto de cor, polimento técnico 3M e recuperação de para-brisa sem trocar o vidro.',
       bullets: [
-        'Funilaria, lanternagem e alinhamento de lataria',
-        'Pintura automotiva e recuperação de para-choques',
-        'Martelinho de ouro e remoção de riscos superficiais',
-        'Polimento técnico e revitalização de faróis (linha 3M)'
+        'Funilaria, lanternagem, para-choques e pintura automotiva',
+        'Polimento técnico e revitalização de faróis (linha 3M)',
+        'Polimento de para-brisa: até 90% de melhora e 70% de economia',
+        'Sem remover o vidro nem perder o insulfilm (1h30 a 3h)'
       ],
-      ctaLabel: 'Orçar Funilaria ou Pintura',
-      waTopic: 'Funilaria, Pintura e Estética'
+      ctaLabel: 'Orçar Funilaria, Pintura ou Vidros',
+      waTopic: 'Funilaria, Pintura e Polimento de Vidros'
+    },
+    'eletrica-baterias': {
+      img: 'assets/photos/services/07-eletrica-baterias.jpg',
+      badge: 'Partida & Carga',
+      title: 'Elétrica & Baterias',
+      desc: 'Diagnóstico elétrico preciso e baterias das principais marcas para garantir partidas confiáveis todos os dias.',
+      bullets: [
+        'Baterias Heliar, Bosch, ACDelco e Prestolite com garantia',
+        'Teste completo de carga, alternador e motor de partida',
+        'Reparo de chicotes, fusíveis, vidros elétricos e travas',
+        'Revisão de faróis, lanternas e iluminação automotiva'
+      ],
+      ctaLabel: 'Orçar Elétrica ou Bateria',
+      waTopic: 'Elétrica e Baterias'
+    },
+    'injecao-escapamento': {
+      img: 'assets/photos/services/08-injecao-escapamento.jpg',
+      badge: 'Desempenho & Consumo',
+      title: 'Injeção & Escapamentos',
+      desc: 'Motor regulado, econômico e silencioso com peças de primeira linha para veículos nacionais e importados.',
+      bullets: [
+        'Limpeza de bicos injetores e corpo de borboleta (TBI)',
+        'Troca de velas NGK, cabos, bobinas e sensores (sonda lambda)',
+        'Escapamento completo Mastra, silencioso e ponteiras',
+        'Diagnóstico e substituição de catalisador e coletores'
+      ],
+      ctaLabel: 'Orçar Injeção ou Escapamento',
+      waTopic: 'Injeção Eletrônica e Escapamentos'
+    },
+    'revisao-preventiva': {
+      img: 'assets/photos/services/09-revisao-preventiva.jpg',
+      badge: 'Segurança & Viagem',
+      title: 'Revisão Preventiva',
+      desc: 'Check-up completo antes de viajar ou na quilometragem recomendada para evitar imprevistos e gastos maiores.',
+      bullets: [
+        'Inspeção completa de segurança pré-viagem',
+        'Correia dentada Dayco, correia de acessórios e tensores',
+        'Sistema de arrefecimento, radiador, aditivo e mangueiras',
+        'Filtros Fram, fluidos, iluminação e itens de desgaste'
+      ],
+      ctaLabel: 'Agendar Revisão Preventiva',
+      waTopic: 'Revisão Preventiva'
     }
   };
 
