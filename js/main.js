@@ -164,7 +164,7 @@
         'Diagnóstico eletrônico por Scanner multimarcas',
         'Regulagem de motores, injeção, velas e bicos',
         'Correia dentada, embreagem e arrefecimento',
-        'Escapamento completo (catalisador, silencioso e ponteira)'
+        'Verificação de componentes mecânicos e possíveis falhas.'
       ],
       ctaLabel: 'Orçar Mecânica ou Diagnóstico',
       waTopic: 'Mecânica Geral e Scanner'
@@ -197,61 +197,33 @@
       ctaLabel: 'Orçar Freios ou Suspensão',
       waTopic: 'Freios e Suspensão'
     },
-    'ar-condicionado': {
-      img: 'assets/photos/services/05-ar-eletrica-vidros.jpg',
-      badge: 'A cada 7.000 km',
-      title: 'Ar-Condicionado Automotivo',
-      desc: 'Climatização limpa, eficiente e saudável para toda a família, com higienização completa e revisão do sistema.',
-      bullets: [
-        'Troca de filtro de cabine e higienização a cada 7.000 km',
-        'Recarga de gás refrigerante e detecção de vazamentos',
-        'Manutenção de compressor, condensador e mangueiras',
-        'Eliminação de mau odor, fungos e bactérias do sistema'
-      ],
-      ctaLabel: 'Orçar Ar-Condicionado',
-      waTopic: 'Ar-Condicionado Automotivo'
-    },
     'funilaria-pintura': {
       img: 'assets/photos/services/06-funilaria-pintura.jpg',
-      badge: 'Acabamento & Vidros',
-      title: 'Funilaria, Pintura & Vidros',
-      desc: 'Recuperação de lataria, pintura com acerto de cor, polimento técnico 3M e recuperação de para-brisa sem trocar o vidro.',
+      badge: 'Acabamento Automotivo',
+      title: 'Funilaria e Pintura',
+      desc: 'Recuperação de lataria e pintura automotiva com acerto de cor e atenção aos detalhes do acabamento.',
       bullets: [
-        'Funilaria, lanternagem, para-choques e pintura automotiva',
-        'Polimento técnico e revitalização de faróis (linha 3M)',
-        'Polimento de para-brisa: até 90% de melhora e 70% de economia',
-        'Sem remover o vidro nem perder o insulfilm (1h30 a 3h)'
+        'Funilaria e recuperação de partes danificadas da carroceria.',
+        'Lanternagem e correção de amassados e deformações na lataria.',
+        'Pintura automotiva com acerto de cor e uniformidade visual.',
+        'Preparação de superfícies e acabamento da pintura automotiva.'
       ],
-      ctaLabel: 'Orçar Funilaria, Pintura ou Vidros',
-      waTopic: 'Funilaria, Pintura e Polimento de Vidros'
+      ctaLabel: 'Orçar Funilaria ou Pintura',
+      waTopic: 'Funilaria e Pintura'
     },
-    'eletrica-baterias': {
-      img: 'assets/photos/services/07-eletrica-baterias.jpg',
-      badge: 'Partida & Carga',
-      title: 'Elétrica & Baterias',
-      desc: 'Diagnóstico elétrico preciso e baterias das principais marcas para garantir partidas confiáveis todos os dias.',
-      bullets: [
-        'Baterias Heliar, Bosch, ACDelco e Prestolite com garantia',
-        'Teste completo de carga, alternador e motor de partida',
-        'Reparo de chicotes, fusíveis, vidros elétricos e travas',
-        'Revisão de faróis, lanternas e iluminação automotiva'
-      ],
-      ctaLabel: 'Orçar Elétrica ou Bateria',
-      waTopic: 'Elétrica e Baterias'
-    },
-    'injecao-escapamento': {
-      img: 'assets/photos/services/08-injecao-escapamento.jpg',
+    'injecao-eletronica': {
+      img: 'assets/photos/services/08-injecao-eletronica.jpg',
       badge: 'Desempenho & Consumo',
-      title: 'Injeção & Escapamentos',
-      desc: 'Motor regulado, econômico e silencioso com peças de primeira linha para veículos nacionais e importados.',
+      title: 'Injeção Eletrônica',
+      desc: 'Diagnóstico e manutenção do sistema de injeção eletrônica, com foco no desempenho do motor e na eficiência do consumo de combustível.',
       bullets: [
-        'Limpeza de bicos injetores e corpo de borboleta (TBI)',
-        'Troca de velas NGK, cabos, bobinas e sensores (sonda lambda)',
-        'Escapamento completo Mastra, silencioso e ponteiras',
-        'Diagnóstico e substituição de catalisador e coletores'
+        'Limpeza de bicos injetores e corpo de borboleta (TBI).',
+        'Substituição de velas, cabos, bobinas e sensores (sonda lambda).',
+        'Diagnóstico de falhas de funcionamento e perda de potência do motor.',
+        'Verificação da pressão e do sistema de alimentação de combustível.'
       ],
-      ctaLabel: 'Orçar Injeção ou Escapamento',
-      waTopic: 'Injeção Eletrônica e Escapamentos'
+      ctaLabel: 'Orçar Injeção Eletrônica',
+      waTopic: 'Injeção Eletrônica'
     },
     'revisao-preventiva': {
       img: 'assets/photos/services/09-revisao-preventiva.jpg',
@@ -260,9 +232,9 @@
       desc: 'Check-up completo antes de viajar ou na quilometragem recomendada para evitar imprevistos e gastos maiores.',
       bullets: [
         'Inspeção completa de segurança pré-viagem',
-        'Correia dentada Dayco, correia de acessórios e tensores',
+        'Correia dentada, correia de acessórios e tensores.',
         'Sistema de arrefecimento, radiador, aditivo e mangueiras',
-        'Filtros Fram, fluidos, iluminação e itens de desgaste'
+        'Filtros, fluidos, iluminação e itens de desgaste.'
       ],
       ctaLabel: 'Agendar Revisão Preventiva',
       waTopic: 'Revisão Preventiva'
@@ -545,18 +517,86 @@
     wrap.addEventListener('focusout', startAuto);
     track.addEventListener('touchstart', stopAuto, { passive: true });
 
+    function refresh() {
+      buildDots();
+      syncActiveFromScroll();
+    }
+
     window.addEventListener('resize', buildDots);
     buildDots();
     startAuto();
+
+    return { refresh, startAuto, stopAuto };
   }
 
-  initHorizontalCarousel({
+  const proofCarousel = initHorizontalCarousel({
     track: document.getElementById('proofTrack'),
     prevBtn: document.getElementById('proofPrev'),
     nextBtn: document.getElementById('proofNext'),
     dotsEl: document.getElementById('proofDots'),
     itemSelector: '.proof-card',
     intervalMs: 6000
+  });
+
+  const baCarousel = initHorizontalCarousel({
+    track: document.getElementById('baTrack'),
+    prevBtn: document.getElementById('baPrev'),
+    nextBtn: document.getElementById('baNext'),
+    dotsEl: document.getElementById('baDots'),
+    itemSelector: '.proof-card',
+    intervalMs: 5500
+  });
+  if (baCarousel) baCarousel.stopAuto();
+
+  // Abas interativas da seção "Confiança que se Comprova"
+  const proofTabs = Array.from(document.querySelectorAll('.proof-tab[data-proof-tab]'));
+  const panelReviews = document.getElementById('panelReviews');
+  const panelBeforeAfter = document.getElementById('panelBeforeAfter');
+
+  function activateProofTab(tabKey) {
+    const isReviews = tabKey === 'reviews';
+    proofTabs.forEach((btn) => {
+      const selected = btn.getAttribute('data-proof-tab') === tabKey;
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-selected', String(selected));
+    });
+
+    if (panelReviews) {
+      panelReviews.classList.toggle('active', isReviews);
+      panelReviews.hidden = !isReviews;
+    }
+    if (panelBeforeAfter) {
+      panelBeforeAfter.classList.toggle('active', !isReviews);
+      panelBeforeAfter.hidden = isReviews;
+    }
+
+    if (isReviews) {
+      if (baCarousel) baCarousel.stopAuto();
+      if (proofCarousel) {
+        proofCarousel.refresh();
+        proofCarousel.startAuto();
+      }
+    } else {
+      if (proofCarousel) proofCarousel.stopAuto();
+      if (baCarousel) {
+        baCarousel.refresh();
+        baCarousel.startAuto();
+      }
+    }
+  }
+
+  proofTabs.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      activateProofTab(btn.getAttribute('data-proof-tab'));
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + proofTabs.length) % proofTabs.length;
+        proofTabs[nextIdx].focus();
+        activateProofTab(proofTabs[nextIdx].getAttribute('data-proof-tab'));
+      }
+    });
   });
 
   initHorizontalCarousel({
@@ -567,6 +607,201 @@
     itemSelector: '.gallery-card',
     intervalMs: 4200
   });
+
+  // --------------------------------------------------------------------------
+  // 5B. Carrossel Interativo de Marcas (Auto-loop + Hover Pause + Drag / Swipe)
+  // --------------------------------------------------------------------------
+  (function initBrandsMarquee() {
+    const marquee = document.querySelector('#marcas .brands-marquee');
+    if (!marquee) return;
+    const track = marquee.querySelector('.brands-track');
+    const firstGroup = track ? track.querySelector('.brands-group') : null;
+    if (!track || !firstGroup) return;
+
+    const LOOP_DURATION_SEC = 78;
+    const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    let reducedMotion = motionQuery ? motionQuery.matches : false;
+    if (motionQuery) {
+      const onMotionChange = (ev) => { reducedMotion = ev.matches; };
+      if (motionQuery.addEventListener) {
+        motionQuery.addEventListener('change', onMotionChange);
+      } else if (motionQuery.addListener) {
+        motionQuery.addListener(onMotionChange);
+      }
+    }
+
+    let loopWidth = firstGroup.getBoundingClientRect().width;
+    let baseSpeed = loopWidth > 0 ? loopWidth / LOOP_DURATION_SEC : 0;
+    let offset = 0;
+    let speedFactor = reducedMotion ? 0 : 1;
+    let isHovered = false;
+    let isDragging = false;
+    let activePointerId = null;
+    let dragStartX = 0;
+    let dragStartOffset = 0;
+    let lastMoveX = 0;
+    let lastMoveTime = 0;
+    let inertiaVelocity = 0;
+    let lastFrameTime = performance.now();
+
+    function normalizeOffset(val) {
+      if (loopWidth <= 0) return 0;
+      return ((val % loopWidth) + loopWidth) % loopWidth;
+    }
+
+    function applyTransform() {
+      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+    }
+
+    function updateMetrics() {
+      const measured = firstGroup.getBoundingClientRect().width;
+      if (measured > 0) {
+        loopWidth = measured;
+        baseSpeed = loopWidth / LOOP_DURATION_SEC;
+        offset = normalizeOffset(offset);
+        applyTransform();
+      }
+    }
+
+    marquee.classList.add('is-js-marquee');
+    applyTransform();
+
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(updateMetrics);
+      ro.observe(firstGroup);
+    }
+    window.addEventListener('resize', updateMetrics, { passive: true });
+    marquee.addEventListener('dragstart', (e) => e.preventDefault());
+
+    marquee.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') {
+        isHovered = true;
+      }
+    });
+
+    marquee.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse' && !isDragging) {
+        isHovered = false;
+      }
+    });
+
+    marquee.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (loopWidth <= 0) updateMetrics();
+
+      isDragging = true;
+      activePointerId = e.pointerId;
+      dragStartX = e.clientX;
+      dragStartOffset = offset;
+      lastMoveX = e.clientX;
+      lastMoveTime = performance.now();
+      inertiaVelocity = 0;
+      speedFactor = 0;
+
+      marquee.classList.add('is-dragging');
+      try {
+        marquee.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore if pointer capture is not supported for this pointer
+      }
+    });
+
+    marquee.addEventListener('pointermove', (e) => {
+      if (!isDragging || e.pointerId !== activePointerId) return;
+
+      const now = performance.now();
+      const dtMove = (now - lastMoveTime) / 1000;
+      const dxStep = e.clientX - lastMoveX;
+
+      if (dtMove > 0.004) {
+        const rawVelocity = -dxStep / dtMove;
+        inertiaVelocity = Math.max(-900, Math.min(900, rawVelocity));
+      }
+
+      lastMoveX = e.clientX;
+      lastMoveTime = now;
+
+      const deltaX = e.clientX - dragStartX;
+      offset = normalizeOffset(dragStartOffset - deltaX);
+      applyTransform();
+    });
+
+    function endDrag(e) {
+      if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+
+      isDragging = false;
+      activePointerId = null;
+      marquee.classList.remove('is-dragging');
+
+      try {
+        if (marquee.hasPointerCapture && marquee.hasPointerCapture(e.pointerId)) {
+          marquee.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // Ignore release errors
+      }
+
+      if (performance.now() - lastMoveTime > 80) {
+        inertiaVelocity = 0;
+      }
+
+      if (e.pointerType === 'mouse') {
+        const rect = marquee.getBoundingClientRect();
+        const inside =
+          e.clientX >= rect.left &&
+          e.clientX <= rect.right &&
+          e.clientY >= rect.top &&
+          e.clientY <= rect.bottom;
+        isHovered = inside;
+        if (isHovered) {
+          inertiaVelocity = 0;
+        }
+      } else {
+        isHovered = false;
+      }
+    }
+
+    marquee.addEventListener('pointerup', endDrag);
+    marquee.addEventListener('pointercancel', endDrag);
+
+    function tick(now) {
+      const dt = Math.min(Math.max((now - lastFrameTime) / 1000, 0), 0.05);
+      lastFrameTime = now;
+
+      if (!isDragging && loopWidth > 0) {
+        let moved = false;
+
+        if (isHovered) {
+          inertiaVelocity = 0;
+        } else if (Math.abs(inertiaVelocity) > 2) {
+          offset = normalizeOffset(offset + inertiaVelocity * dt);
+          inertiaVelocity *= Math.exp(-dt * 6);
+          if (Math.abs(inertiaVelocity) <= 2) inertiaVelocity = 0;
+          moved = true;
+        }
+
+        const targetFactor = isHovered || reducedMotion ? 0 : 1;
+        if (speedFactor < targetFactor) {
+          speedFactor = Math.min(targetFactor, speedFactor + dt * 1.6);
+        } else if (speedFactor > targetFactor) {
+          speedFactor = Math.max(targetFactor, speedFactor - dt * 10);
+        }
+
+        if (speedFactor > 0.0001) {
+          offset = normalizeOffset(offset + baseSpeed * speedFactor * dt);
+          moved = true;
+        }
+
+        if (moved) {
+          applyTransform();
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  })();
 
   // --------------------------------------------------------------------------
   // 6. Formulário de Pré-Agendamento / Orçamento Rápido
